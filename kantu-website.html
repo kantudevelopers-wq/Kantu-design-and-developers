@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kantu Design & Developers | Lusaka, Zambia</title>
+<meta name="description" content="Professional Web Design, Graphic Design, App Development, and HR Solutions in Lusaka, Zambia.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+fontFamily: {
+sans: ['Outfit', 'sans-serif'],
+display: ['Space Grotesk', 'sans-serif'],
+},
+colors: {
+brand: {
+dark: '#0f172a',
+primary: '#3b82f6',
+accent: '#06b6d4',
+light: '#f8fafc'
+}
+},
+animation: {
+'blob': 'blob 7s infinite',
+},
+keyframes: {
+blob: {
+'0%': { transform: 'translate(0px, 0px) scale(1)' },
+'33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+'66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+'100%': { transform: 'translate(0px, 0px) scale(1)' },
+}
+}
+}
+}
+}
+</script>
+<style>
+body {
+background-color: #0f172a;
+color: #f8fafc;
+overflow-x: hidden;
+}
+.glass {
+background: rgba(255, 255, 255, 0.05);
+backdrop-filter: blur(10px);
+border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.glass-card {
+background: rgba(15, 23, 42, 0.6);
+backdrop-filter: blur(12px);
+border: 1px solid rgba(255, 255, 255, 0.05);
+transition: all 0.3s ease;
+}
+.glass-card:hover {
+transform: translateY(-5px);
+border-color: rgba(6, 182, 212, 0.5);
+box-shadow: 0 10px 30px -10px rgba(6, 182, 212, 0.3);
+}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0f172a; }
+::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #475569; }
+.text-gradient {
+background: linear-gradient(to right, #3b82f6, #06b6d4);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+}
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: all 0.8s ease-out;
+}
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}
+.portfolio-img-wrapper {
+position: relative;
+width: 100%;
+padding-bottom: 75%;
+overflow: hidden;
+}
+.portfolio-img-wrapper img {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+object-fit: cover;
+}
+</style>
+</head>
+<body class="antialiased">
+<nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex justify-between items-center h-16 px-6 rounded-2xl glass">
+<div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+<div class="w-10 h-10 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-lg flex items-center justify-center text-white font-bold text-xl font-display">K</div>
+<span class="font-display font-bold text-xl tracking-tight">Kantu<span class="text-cyan-400">.</span></span>
+</div>
+<div class="hidden md:flex items-center space-x-8">
+<a href="#home" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium">Home</a>
+<a href="#about" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium">About</a>
+<a href="#services" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium">Services</a>
+<a href="#portfolio" class="text-gray-300 hover:text-cyan-400 transition-colors text-sm font-medium">Portfolio</a>
+<a href="#contact" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-medium text-sm hover:shadow-lg hover:shadow-cyan-500/30 transition-all transform hover:scale-105">Contact Us</a>
+</div>
+<div class="md:hidden flex items-center">
+<button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none">
+<i class="fas fa-bars text-2xl"></i>
+</button>
+</div>
+</div>
+</div>
+<div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-slate-900/95 backdrop-blur-xl border-b border-white/10 p-4">
+<div class="flex flex-col space-y-4">
+<a href="#home" class="block px-4 py-2 text-gray-300 hover:text-cyan-400">Home</a>
+<a href="#about" class="block px-4 py-2 text-gray-300 hover:text-cyan-400">About</a>
+<a href="#services" class="block px-4 py-2 text-gray-300 hover:text-cyan-400">Services</a>
+<a href="#portfolio" class="block px-4 py-2 text-gray-300 hover:text-cyan-400">Portfolio</a>
+<a href="#contact" class="block px-4 py-2 text-cyan-400 font-bold">Contact Us</a>
+</div>
+</div>
+</nav>
+<section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+<div class="absolute top-0 left-0 w-full h-full overflow-hidden -z-10">
+<div class="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+<div class="absolute top-0 right-1/4 w-96 h-96 bg-cyan-500/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob" style="animation-delay: 2s"></div>
+<div class="absolute -bottom-32 left-1/3 w-96 h-96 bg-purple-500/20 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob" style="animation-delay: 4s"></div>
+</div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+<div class="reveal active">
+<span class="inline-block py-1 px-3 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-sm font-semibold mb-6">
+<i class="fas fa-star text-yellow-400 mr-2"></i>5.0 Rating (2 Reviews) &bull; Lusaka, Zambia
+</span>
+<h1 class="text-5xl md:text-7xl font-display font-bold mb-6 leading-tight">
+We Build <span class="text-gradient">Digital</span><br>
+<span id="typewriter" class="text-white"></span><span class="animate-pulse">|</span>
+</h1>
+<p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 mb-10">
+Transforming ideas into stunning digital experiences. From web design to applications, we craft solutions that grow your business.
+</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<a href="#contact" class="px-8 py-4 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold text-lg hover:shadow-lg hover:shadow-cyan-500/40 transition-all transform hover:-translate-y-1">Start a Project</a>
+<a href="#portfolio" class="px-8 py-4 rounded-full glass text-white font-bold text-lg hover:bg-white/10 transition-all">View Our Work</a>
+</div>
+</div>
+<div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-10 reveal">
+<div><div class="text-3xl font-bold text-white mb-1">50+</div><div class="text-sm text-gray-400">Projects Done</div></div>
+<div><div class="text-3xl font-bold text-white mb-1">5.0</div><div class="text-sm text-gray-400">Client Rating</div></div>
+<div><div class="text-3xl font-bold text-white mb-1">24/7</div><div class="text-sm text-gray-400">Support</div></div>
+<div><div class="text-3xl font-bold text-white mb-1">100%</div><div class="text-sm text-gray-400">Commitment</div></div>
+</div>
+</div>
+</section>
+<section id="about" class="py-20 relative">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-2 gap-12 items-center">
+<div class="reveal">
+<h2 class="text-sm font-bold text-cyan-400 tracking-widest uppercase mb-2">About Us</h2>
+<h3 class="text-3xl md:text-4xl font-display font-bold mb-6">Creative Minds Behind <span class="text-gradient">Kantu</span></h3>
+<p class="text-gray-400 mb-6 leading-relaxed">Based in the heart of Lusaka, Kantu Design & Developers is a dynamic agency dedicated to pushing the boundaries of digital creativity. We believe that good design is not just about aesthetics, but about solving problems and creating value.</p>
+<p class="text-gray-400 mb-8 leading-relaxed">Our team combines technical expertise with artistic vision to deliver websites, applications, and graphics that not only look great but perform exceptionally.</p>
+<div class="flex gap-4">
+<div class="flex items-center gap-2 text-gray-300"><i class="fas fa-check-circle text-cyan-400"></i> <span>Fast Delivery</span></div>
+<div class="flex items-center gap-2 text-gray-300"><i class="fas fa-check-circle text-cyan-400"></i> <span>Modern Tech</span></div>
+</div>
+</div>
+<div class="relative reveal">
+<div class="absolute inset-0 bg-gradient-to-r from-blue-500 to-cyan-500 rounded-2xl transform rotate-3 opacity-20"></div>
+<div class="relative glass-card rounded-2xl p-8">
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-slate-800/50 p-4 rounded-xl text-center"><i class="fas fa-paint-brush text-3xl text-cyan-400 mb-2"></i><h4 class="font-bold">Design</h4></div>
+<div class="bg-slate-800/50 p-4 rounded-xl text-center"><i class="fas fa-code text-3xl text-blue-400 mb-2"></i><h4 class="font-bold">Develop</h4></div>
+<div class="bg-slate-800/50 p-4 rounded-xl text-center"><i class="fas fa-mobile-alt text-3xl text-purple-400 mb-2"></i><h4 class="font-bold">Mobile</h4></div>
+<div class="bg-slate-800/50 p-4 rounded-xl text-center"><i class="fas fa-rocket text-3xl text-pink-400 mb-2"></i><h4 class="font-bold">Launch</h4></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="services" class="py-20 bg-slate-900/50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 reveal">
+<h2 class="text-sm font-bold text-cyan-400 tracking-widest uppercase mb-2">What We Offer</h2>
+<h3 class="text-3xl md:text-4xl font-display font-bold mb-4">Our Expertise</h3>
+<p class="text-gray-400 max-w-2xl mx-auto">We provide a full range of digital services to help your business thrive in the modern world.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="glass-card p-8 rounded-2xl reveal group">
+<div class="w-14 h-14 rounded-xl bg-blue-500/10 flex items-center justify-center mb-6 group-hover:bg-blue-500/20 transition-colors"><i class="fas fa-palette text-2xl text-blue-400"></i></div>
+<h4 class="text-xl font-bold mb-3">Graphic Design</h4>
+<p class="text-gray-400 text-sm leading-relaxed">Logos, branding, marketing materials, and social media assets that capture your brand's essence.</p>
+</div>
+<div class="glass-card p-8 rounded-2xl reveal group" style="transition-delay: 100ms;">
+<div class="w-14 h-14 rounded-xl bg-cyan-500/10 flex items-center justify-center mb-6 group-hover:bg-cyan-500/20 transition-colors"><i class="fas fa-laptop-code text-2xl text-cyan-400"></i></div>
+<h4 class="text-xl font-bold mb-3">Web Design</h4>
+<p class="text-gray-400 text-sm leading-relaxed">Beautiful, responsive, and user-friendly website designs that convert visitors into customers.</p>
+</div>
+<div class="glass-card p-8 rounded-2xl reveal group" style="transition-delay: 200ms;">
+<div class="w-14 h-14 rounded-xl bg-purple-500/10 flex items-center justify-center mb-6 group-hover:bg-purple-500/20 transition-colors"><i class="fas fa-server text-2xl text-purple-400"></i></div>
+<h4 class="text-xl font-bold mb-3">Web Development</h4>
+<p class="text-gray-400 text-sm leading-relaxed">Robust backend and frontend development using modern frameworks and clean code practices.</p>
+</div>
+<div class="glass-card p-8 rounded-2xl reveal group">
+<div class="w-14 h-14 rounded-xl bg-pink-500/10 flex items-center justify-center mb-6 group-hover:bg-pink-500/20 transition-colors"><i class="fas fa-gamepad text-2xl text-pink-400"></i></div>
+<h4 class="text-xl font-bold mb-3">Apps & Games</h4>
+<p class="text-gray-400 text-sm leading-relaxed">Custom mobile applications and interactive games for iOS, Android, and Web platforms.</p>
+</div>
+<div class="glass-card p-8 rounded-2xl reveal group" style="transition-delay: 100ms;">
+<div class="w-14 h-14 rounded-xl bg-yellow-500/10 flex items-center justify-center mb-6 group-hover:bg-yellow-500/20 transition-colors"><i class="fas fa-users text-2xl text-yellow-400"></i></div>
+<h4 class="text-xl font-bold mb-3">HR Solutions</h4>
+<p class="text-gray-400 text-sm leading-relaxed">Digital HR management tools and systems to streamline your business operations.</p>
+</div>
+<div class="glass-card p-8 rounded-2xl reveal group" style="transition-delay: 200ms;">
+<div class="w-14 h-14 rounded-xl bg-green-500/10 flex items-center justify-center mb-6 group-hover:bg-green-500/20 transition-colors"><i class="fas fa-search text-2xl text-green-400"></i></div>
+<h4 class="text-xl font-bold mb-3">SEO & Marketing</h4>
+<p class="text-gray-400 text-sm leading-relaxed">Get found online. We optimize your digital presence to rank higher and reach more clients.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="portfolio" class="py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12 reveal">
+<h2 class="text-sm font-bold text-cyan-400 tracking-widest uppercase mb-2">Our Work</h2>
+<h3 class="text-3xl md:text-4xl font-display font-bold mb-4">Featured Projects</h3>
+<div class="flex flex-wrap justify-center gap-2 mt-8" id="portfolio-filters">
+<button class="filter-btn active px-6 py-2 rounded-full bg-blue-600 text-white text-sm font-medium transition-all" data-filter="all">All</button>
+<button class="filter-btn px-6 py-2 rounded-full glass text-gray-300 hover:text-white text-sm font-medium transition-all" data-filter="web">Web Design</button>
+<button class="filter-btn px-6 py-2 rounded-full glass text-gray-300 hover:text-white text-sm font-medium transition-all" data-filter="graphic">Graphic</button>
+<button class="filter-btn px-6 py-2 rounded-full glass text-gray-300 hover:text-white text-sm font-medium transition-all" data-filter="app">Apps</button>
+</div>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="portfolio-grid">
+<div class="portfolio-item group relative rounded-2xl overflow-hidden reveal" data-category="web">
+<div class="portfolio-img-wrapper bg-slate-800"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="E-commerce Project" class="transition-transform duration-500 group-hover:scale-110"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"><span class="text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">Web Design</span><h4 class="text-xl font-bold text-white">E-Commerce Platform</h4></div>
+</div>
+<div class="portfolio-item group relative rounded-2xl overflow-hidden reveal" data-category="graphic">
+<div class="portfolio-img-wrapper bg-slate-800"><img src="https://images.unsplash.com/photo-1626785774573-4b799312c95d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Branding Project" class="transition-transform duration-500 group-hover:scale-110"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"><span class="text-purple-400 text-xs font-bold uppercase tracking-wider mb-1">Branding</span><h4 class="text-xl font-bold text-white">Corporate Identity</h4></div>
+</div>
+<div class="portfolio-item group relative rounded-2xl overflow-hidden reveal" data-category="app">
+<div class="portfolio-img-wrapper bg-slate-800"><img src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Mobile App" class="transition-transform duration-500 group-hover:scale-110"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"><span class="text-pink-400 text-xs font-bold uppercase tracking-wider mb-1">Mobile App</span><h4 class="text-xl font-bold text-white">Delivery Service App</h4></div>
+</div>
+<div class="portfolio-item group relative rounded-2xl overflow-hidden reveal" data-category="web">
+<div class="portfolio-img-wrapper bg-slate-800"><img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dashboard" class="transition-transform duration-500 group-hover:scale-110"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"><span class="text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">Dashboard</span><h4 class="text-xl font-bold text-white">Analytics Dashboard</h4></div>
+</div>
+<div class="portfolio-item group relative rounded-2xl overflow-hidden reveal" data-category="graphic">
+<div class="portfolio-img-wrapper bg-slate-800"><img src="https://images.unsplash.com/photo-1634942537034-2531766767d1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Packaging" class="transition-transform duration-500 group-hover:scale-110"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"><span class="text-purple-400 text-xs font-bold uppercase tracking-wider mb-1">Print</span><h4 class="text-xl font-bold text-white">Product Packaging</h4></div>
+</div>
+<div class="portfolio-item group relative rounded-2xl overflow-hidden reveal" data-category="app">
+<div class="portfolio-img-wrapper bg-slate-800"><img src="https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Game" class="transition-transform duration-500 group-hover:scale-110"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-6"><span class="text-pink-400 text-xs font-bold uppercase tracking-wider mb-1">Game Dev</span><h4 class="text-xl font-bold text-white">Arcade Game UI</h4></div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-20 bg-slate-900/50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-16 reveal">
+<h2 class="text-sm font-bold text-cyan-400 tracking-widest uppercase mb-2">Testimonials</h2>
+<h3 class="text-3xl md:text-4xl font-display font-bold">Client Reviews</h3>
+</div>
+<div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+<div class="glass-card p-8 rounded-2xl reveal relative">
+<i class="fas fa-quote-right absolute top-8 right-8 text-4xl text-white/5"></i>
+<div class="flex items-center gap-1 text-yellow-400 mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+<p class="text-gray-300 mb-6 italic">"Kantu Design delivered an exceptional website for our business. Their attention to detail and creative approach is unmatched in Lusaka."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center font-bold">J</div>
+<div><h5 class="font-bold text-white">John M.</h5><span class="text-xs text-gray-400">Business Owner</span></div>
+</div>
+</div>
+<div class="glass-card p-8 rounded-2xl reveal relative" style="transition-delay: 100ms;">
+<i class="fas fa-quote-right absolute top-8 right-8 text-4xl text-white/5"></i>
+<div class="flex items-center gap-1 text-yellow-400 mb-4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+<p class="text-gray-300 mb-6 italic">"Professional, timely, and incredibly skilled. The branding package they created perfectly represents our company values."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-pink-500 flex items-center justify-center font-bold">S</div>
+<div><h5 class="font-bold text-white">Sarah K.</h5><span class="text-xs text-gray-400">Marketing Director</span></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section id="contact" class="py-20 relative">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid lg:grid-cols-2 gap-12">
+<div class="reveal">
+<h2 class="text-sm font-bold text-cyan-400 tracking-widest uppercase mb-2">Get In Touch</h2>
+<h3 class="text-3xl md:text-4xl font-display font-bold mb-6">Let's Build Something <br><span class="text-gradient">Amazing Together</span></h3>
+<p class="text-gray-400 mb-8">Ready to start your project? Contact us today for a free consultation. We are open until 7 PM.</p>
+<div class="space-y-6">
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center flex-shrink-0"><i class="fas fa-map-marker-alt text-blue-400"></i></div>
+<div><h4 class="font-bold text-white">Location</h4><p class="text-gray-400 text-sm">Lusaka 10101, Zambia</p><a href="https://www.google.com/maps/search/Kantu+design+%26+developers+Lusaka" target="_blank" class="text-cyan-400 text-sm hover:underline">View on Map</a></div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-green-500/10 flex items-center justify-center flex-shrink-0"><i class="fab fa-whatsapp text-green-400"></i></div>
+<div><h4 class="font-bold text-white">WhatsApp</h4><p class="text-gray-400 text-sm">+260 76 7271417</p><a href="https://wa.me/260767271417" target="_blank" class="text-cyan-400 text-sm hover:underline">Chat Now</a></div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-purple-500/10 flex items-center justify-center flex-shrink-0"><i class="fas fa-phone text-purple-400"></i></div>
+<div><h4 class="font-bold text-white">Phone</h4><p class="text-gray-400 text-sm">076 7271417</p><a href="tel:0767271417" class="text-cyan-400 text-sm hover:underline">Call Us</a></div>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-pink-500/10 flex items-center justify-center flex-shrink-0"><i class="fab fa-instagram text-pink-400"></i></div>
+<div><h4 class="font-bold text-white">Instagram</h4><p class="text-gray-400 text-sm">Follow our creative journey</p><a href="https://www.instagram.com/kantu_design_and_developers_zm/" target="_blank" class="text-cyan-400 text-sm hover:underline">@kantu_design_and_developers_zm</a></div>
+</div>
+</div>
+</div>
+<div class="glass-card p-8 rounded-2xl reveal">
+<form id="contactForm" class="space-y-6">
+<div><label class="block text-sm font-medium text-gray-300 mb-2">Your Name</label><input type="text" required class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-400 transition-colors" placeholder="John Doe"></div>
+<div><label class="block text-sm font-medium text-gray-300 mb-2">Email Address</label><input type="email" required class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-400 transition-colors" placeholder="john@example.com"></div>
+<div><label class="block text-sm font-medium text-gray-300 mb-2">Service Needed</label><select class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-400 transition-colors"><option>Web Design</option><option>Web Development</option><option>Graphic Design</option><option>App Development</option><option>Other</option></select></div>
+<div><label class="block text-sm font-medium text-gray-300 mb-2">Message</label><textarea required rows="4" class="w-full bg-slate-800/50 border border-slate-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-cyan-400 transition-colors" placeholder="Tell us about your project..."></textarea></div>
+<button type="submit" class="w-full py-4 rounded-lg bg-gradient-to-r from-blue-600 to-cyan-500 text-white font-bold hover:shadow-lg hover:shadow-cyan-500/30 transition-all transform hover:scale-[1.02]">Send Message</button>
+</form>
+</div>
+</div>
+</div>
+</section>
+<footer class="border-t border-white/10 bg-slate-900 pt-16 pb-8">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid md:grid-cols-4 gap-8 mb-12">
+<div class="col-span-1 md:col-span-2">
+<div class="flex items-center gap-2 mb-4">
+<div class="w-8 h-8 bg-gradient-to-br from-blue-500 to-cyan-400 rounded-lg flex items-center justify-center text-white font-bold font-display">K</div>
+<span class="font-display font-bold text-xl">Kantu<span class="text-cyan-400">.</span></span>
+</div>
+<p class="text-gray-400 text-sm max-w-xs">Elevating businesses through innovative design and development solutions in Zambia and beyond.</p>
+</div>
+<div><h4 class="font-bold text-white mb-4">Quick Links</h4><ul class="space-y-2 text-sm text-gray-400"><li><a href="#home" class="hover:text-cyan-400 transition-colors">Home</a></li><li><a href="#about" class="hover:text-cyan-400 transition-colors">About</a></li><li><a href="#services" class="hover:text-cyan-400 transition-colors">Services</a></li><li><a href="#portfolio" class="hover:text-cyan-400 transition-colors">Portfolio</a></li></ul></div>
+<div><h4 class="font-bold text-white mb-4">Legal</h4><ul class="space-y-2 text-sm text-gray-400"><li><a href="#" class="hover:text-cyan-400 transition-colors">Privacy Policy</a></li><li><a href="#" class="hover:text-cyan-400 transition-colors">Terms of Service</a></li></ul></div>
+</div>
+<div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+<p class="text-gray-500 text-sm"> Kantu Design & Developers. All rights reserved.</p>
+<div class="flex gap-4">
+<a href="https://wa.me/260767271417" target="_blank" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-white hover:bg-green-600 transition-all"><i class="fab fa-whatsapp"></i></a>
+<a href="https://www.instagram.com/kantu_design_and_developers_zm/" target="_blank" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-white hover:bg-pink-600 transition-all"><i class="fab fa-instagram"></i></a>
+<a href="tel:0767271417" class="w-10 h-10 rounded-full glass flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-600 transition-all"><i class="fas fa-phone"></i></a>
+</div>
+</div>
+</div>
+</footer>
+<script>
+const btn = document.getElementById('mobile-menu-btn');
+const menu = document.getElementById('mobile-menu');
+btn.addEventListener('click', () => { menu.classList.toggle('hidden'); });
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+if (window.scrollY > 50) { navbar.classList.add('bg-slate-900/90', 'backdrop-blur-md', 'shadow-lg'); }
+else { navbar.classList.remove('bg-slate-900/90', 'backdrop-blur-md', 'shadow-lg'); }
+});
+const words = ["Websites.", "Applications.", "Brands.", "Futures."];
+let i = 0;
+function typeWriter() {
+const heading = document.getElementById('typewriter');
+const word = words[i];
+let currentText = heading.innerText;
+if (!heading.dataset.deleting) {
+heading.innerText = word.substring(0, currentText.length + 1);
+if (heading.innerText === word) { heading.dataset.deleting = "true"; setTimeout(typeWriter, 1500); return; }
+} else {
+heading.innerText = word.substring(0, currentText.length - 1);
+if (heading.innerText === '') { delete heading.dataset.deleting; i = (i + 1) % words.length; }
+}
+setTimeout(typeWriter, heading.dataset.deleting ? 100 : 200);
+}
+setTimeout(typeWriter, 1000);
+const revealElements = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('active'); } }); }, { threshold: 0.1 });
+revealElements.forEach(el => revealObserver.observe(el));
+const filterBtns = document.querySelectorAll('.filter-btn');
+const portfolioItems = document.querySelectorAll('.portfolio-item');
+filterBtns.forEach(btn => {
+btn.addEventListener('click', () => {
+filterBtns.forEach(b => { b.classList.remove('bg-blue-600', 'text-white'); b.classList.add('glass', 'text-gray-300'); });
+btn.classList.remove('glass', 'text-gray-300'); btn.classList.add('bg-blue-600', 'text-white');
+const filterValue = btn.getAttribute('data-filter');
+portfolioItems.forEach(item => {
+if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) { item.style.display = 'block'; setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 50); }
+else { item.style.opacity = '0'; item.style.transform = 'scale(0.9)'; setTimeout(() => { item.style.display = 'none'; }, 300); }
+});
+});
+});
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+e.preventDefault();
+const btn = this.querySelector('button');
+const originalText = btn.innerText;
+btn.innerText = 'Sending...'; btn.disabled = true;
+setTimeout(() => {
+btn.innerText = 'Message Sent!';
+btn.classList.remove('from-blue-600', 'to-cyan-500'); btn.classList.add('bg-green-500');
+setTimeout(() => { this.reset(); btn.innerText = originalText; btn.disabled = false; btn.classList.add('from-blue-600', 'to-cyan-500'); btn.classList.remove('bg-green-500'); }, 3000);
+}, 1500);
+});
+</script>
+</body>
+</html>
